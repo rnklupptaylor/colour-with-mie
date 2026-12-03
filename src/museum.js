@@ -290,6 +290,7 @@
       $('museumSourceLinks').replaceChildren();
       const preferred=next.sources.find(s=>s.open)||next.sources[0];
       for(const source of next.sources){const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener';a.textContent=source.label+' ↗';$('museumSourceLinks').append(a);if(source===preferred){const short=a.cloneNode(true);short.textContent=source.open?'Open paper ↗':'Original paper ↗';$('museumSource').append(short);}}
+      {const r=rights(next);if(r.short)$('museumSource').append(' · '+r.short);const box=$('museumRights');if(box){box.textContent=r.text;box.hidden=!r.text;}}
       root.MuseumPresentation.show(next);
       $('museumParameters').textContent=studies.extra(next)?paperText:next.kind==='field'?`${next.family==='N'?'Electric N':'Magnetic M'}${next.n} · live unit-sphere view`:next.kind==='gold'?'Gold in water · electric dipole · historical optical constants':`Paper: x = ${next.x}, m = ${next.m===4/3?'4/3':next.m} · live 3D far field`;
       if(next.dotsenko)$('museumKey').textContent=next.dotsenkoMap?'D65-weighted contours · click the map or adjust core radius and shell thickness':'Left: Q_sca · right: g · six colours identify shell thickness';else if(next.kind==='book')$('museumKey').textContent='App Mie / population curves · select a curve to inspect its settings';else if(next.kind!=='shell')$('museumKey').textContent=next.kind==='field'?'Colour |F|² · white-edged arrows: Re F direction · drag to rotate':next.kind==='polar'?'Paper scale: separate i₁ / i₂ · 3D view: polarized E ∥ x':next.kind==='dimer'?'App dimer absorption · absolute µW per sphere':next.kind==='transmission'?'App Rayleigh + Beer–Lambert · slide relative path L':next.kind==='rayleigh'?'App Rayleigh scattering · relative intensity versus wavelength':'Nine app spectra · select a curve to inspect its Paper settings';
@@ -335,6 +336,15 @@
     }
     return rows.map(row=>row.map(v=>typeof v==='string'&&/[",\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v).join(',')).join('\n');
   }
+  const QUOTE=' Quoted unaltered for scientific discussion and comparison with the calculation (§51 UrhG). Not covered by the app’s MIT licence; please do not reuse it from here.';
+  function rights(e){
+    const id=e&&e.id||'';
+    if(/^rayleigh-/.test(id))return {short:'Public domain',text:'Figure in the public domain.',restricted:false};
+    if(/^zhang-/.test(id))return {short:'© 2013 Optical Society of America',text:'Figure © 2013 Optical Society of America, reused under the Optica open-access terms for non-commercial use with attribution.',restricted:false};
+    if(/^mie-/.test(id))return {short:'Quoted (§51 UrhG)',text:'Figure from Gustav Mie (1908).'+QUOTE,restricted:true};
+    const holder=/^oldenburg-/.test(id)?'© 1998 Elsevier B.V.':id==='turkevich-3'?'© 1954 Elsevier':id==='evanoff-2'?'© 2004 American Chemical Society':/^dotsenko-/.test(id)?'© 1985 Springer Nature':/^blumer-/.test(id)?'© 1925 Springer Nature':id==='muller-3'?'© Wiley-VCH':/^bh-/.test(id)?'© 1983 John Wiley & Sons':'';
+    return holder?{short:holder,text:'Figure '+holder.replace(/\.$/,'')+'.'+QUOTE,restricted:true}:{short:'',text:'',restricted:false};
+  }
   function image(){
     draw();const output=document.createElement('canvas'),d=canvas.width/layout.w,w=canvas.width,lines=[`${exhibit.author} (${exhibit.year}) · Figure ${exhibit.figure} · ${$('museumLiveTitle').textContent}`,...settingsLines,$('museumMatch').textContent],font=Math.max(12,Math.round(13*d)),padding=12*d;
     const context=output.getContext('2d');context.font=`${font}px sans-serif`;const wrapped=[];
@@ -344,5 +354,5 @@
     c.drawImage(contours,0,0,w,canvas.height);
     c.fillStyle='#18232e';c.font=`${font}px sans-serif`;wrapped.forEach((line,i)=>c.fillText(line,padding,canvas.height+padding+font*(1+i*1.4)));return output.toDataURL('image/png');
   }
-  root.MuseumExplorer={show,validateState,catalog:CATALOG,draw,fit,csv,image,scene:()=>scene,get simulation(){return simulation;}};
+  root.MuseumExplorer={show,validateState,catalog:CATALOG,draw,fit,csv,image,rights,scene:()=>scene,get simulation(){return simulation;}};
 })(typeof globalThis!=='undefined'?globalThis:this);

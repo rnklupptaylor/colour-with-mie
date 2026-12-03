@@ -283,6 +283,7 @@ body[data-museum="true"] .museum-view{display:flex;flex-direction:column;flex:1;
 .museum-key{flex:none;padding:5px 10px 2px;font-size:11px;color:var(--ink-2)}
 .museum-source{flex:none;margin:0;padding:2px 10px 7px;color:var(--ink-2);font-size:11px}
 .museum-source a,.museum-source-links a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.museum-rights{margin:0 0 10px;color:var(--ink-2);font-size:11px;line-height:1.4}
 .museum-source-links{display:flex;flex-direction:column;gap:7px;margin:10px 0;font-size:12px;line-height:1.4}
 @media(max-width:900px) and (max-height:360px) and (min-aspect-ratio:6/5){
   body.mobile-lab:has(.app[data-mobile-lesson="museum"]) .top{height:36px}
