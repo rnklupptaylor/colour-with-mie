@@ -60,3 +60,5 @@ Every push to `main` is built by Cloudflare (`npm run build`) and published from
 ## Licence
 
 The author's code is released under the [MIT Licence](LICENSE). Embedded third-party code, fonts and data keep their own licences, as listed in `LICENSE`.
+
+The historical literature figures in the Museum stay © their publishers or authors. They are quoted for scientific discussion under §51 UrhG, credited beside each figure, and are not covered by the MIT licence.

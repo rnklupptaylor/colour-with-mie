@@ -39,3 +39,12 @@ Other optical constants, colorimetric tables and digitised literature figures in
 data/ and assets/ are reproduced for teaching and comparison with their
 sources cited in the files and in the app. They are not covered by the MIT
 licence; refer to the original sources for their terms.
+
+Historical literature figures shown in the Museum (the scans embedded in
+src/museum.js, src/paper-museum.js, src/book-museum.js, src/dotsenko-museum.js
+and the copies in assets/) remain the copyright of their publishers or
+authors, as credited beside each figure in the app. Except for the public-domain
+Rayleigh (1871) figures and the open-access Zhang et al. (2013) figures, they
+are quoted for scientific discussion and comparison with the app's own
+calculations under the German quotation right (Sec. 51 UrhG). No licence to
+reuse them is granted by this repository.
