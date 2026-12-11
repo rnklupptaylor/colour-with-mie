@@ -6,7 +6,7 @@ Author and scientific direction: Prof. Robin N. Klupp Taylor, FAU Erlangen-Nürn
 
 | | Address |
 |---|---|
-| Live version (branch `main`) | https://colour-with-mie.ipt-apps.workers.dev |
+| Live version (branch `main`) | https://colour-with-mie.smallscope.org |
 | Version in development (branch `dev`) | https://dev-colour-with-mie.ipt-apps.workers.dev |
 
 Released versions are tagged (`v29.4`, …) and listed under Releases.
