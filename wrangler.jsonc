@@ -3,6 +3,8 @@
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./deploy" },
   "workers_dev": true,
+  // Own address; the workers.dev address above keeps working.
+  "routes": [{ "pattern": "colour-with-mie.tinymatter.app", "custom_domain": true }],
   "preview_urls": true,
   "previews": {}
 }
